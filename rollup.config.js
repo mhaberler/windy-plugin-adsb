@@ -51,6 +51,10 @@ const buildConfigurations = {
         input: 'examples/08-adsb/plugin.svelte',
         out: 'example08/plugin',
     },
+    example09: {
+        input: 'examples/09-adsb-mqtt/plugin.svelte',
+        out: 'example09/plugin',
+    },
 };
 
 const requiredConfig = process.env.CONFIG || 'src';
