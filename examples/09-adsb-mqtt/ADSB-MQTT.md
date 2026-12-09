@@ -34,6 +34,17 @@ The Windy WebView page is `https://app-webview.windy.com`. Only encrypted connec
 
 The phone itself resolves `.local` names and reaches the Receiver. Networking is not the problem; the browser security rules are.
 
+### Why other Capacitor apps can use `ws://` (e.g. Montgolfiere)
+
+Two settings in the host app's native build make the difference. A plugin cannot set them; only the app that hosts the WebView can.
+
+| Setting (`capacitor.config.ts`) | Effect | Montgolfiere | Windy |
+|---|---|---|---|
+| `android.allowMixedContent: true` | The WebView always allows mixed content: an https page may open `ws://` to LAN hosts | set | not set |
+| `server.cleartext: true` | Sets `android:usesCleartextTraffic="true"`, lifting Android's ban on unencrypted traffic, including native HTTP | set | not set (hence "Cleartext HTTP traffic … not permitted") |
+
+Montgolfiere's page is also https (Capacitor's default origin `https://localhost`); `allowMixedContent` is what lets its `ws://` through. Its `server.allowNavigation` entries for `ws://` hosts don't matter here: they govern page navigation, not WebSocket connections. Windy serves its page from the remote origin `https://app-webview.windy.com` with neither setting, so only `wss://` or `ws://localhost` connect.
+
 Capacitor plugins exposed by the Windy app: App, InAppReview, Geolocation, AppsFlyerPlugin, BillingPlugin, LocalNotifications, WebView, Preferences, WindyMediaPlugin, HostPlugin, HmsGeolocation, Device, SocialLogin, WindyWidgetPlugin, WindyLocalNotificationPlugin, WindyCompassPlugin, PushNotifications, WindyServicesPlugin, SystemBars, WindyNotificationLocationPlugin, Haptics, CapacitorCookies, Share, CapacitorHttp, Browser.
 
 ## Options to reach the Receiver directly (open decision)
